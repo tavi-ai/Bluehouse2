@@ -1,0 +1,28 @@
+{
+  "name": "bluehouse-clinic",
+  "version": "1.12.0",
+  "private": true,
+  "description": "Verified Bluehouse Clinic public marketing website; static, accessible and low-cost to deploy",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "dev": "node --watch server.cjs",
+    "cf:dev": "wrangler dev",
+    "cf:dev:staging": "wrangler dev --env staging",
+    "cf:deploy:staging": "wrangler deploy --env staging",
+    "cf:deploy:production": "wrangler deploy",
+    "db:local": "wrangler d1 migrations apply bluehouse-clinic-production --local",
+    "db:staging": "wrangler d1 migrations apply bluehouse-clinic-staging --remote --env staging",
+    "db:production": "wrangler d1 migrations apply bluehouse-clinic-production --remote",
+    "test": "node --test",
+    "check": "node --check server.cjs && node --check src/worker.js && node --check src/auth.js && node --check src/access.js && node --check public/app.js && node --check public/staff.js && node --check public/clinic-config.js",
+    "cf:dev:marketing": "wrangler dev --config wrangler.marketing.toml",
+    "cf:deploy:marketing": "wrangler deploy --config wrangler.marketing.toml"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "type": "module"
+}

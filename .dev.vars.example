@@ -1,0 +1,5 @@
+# No authentication secrets are currently required.
+# Owner sign-in and all protected operations remain disabled until the complete
+# passkey + separate passphrase + recovery flow has been implemented and reviewed.
+ENVIRONMENT=development
+PORT=3000

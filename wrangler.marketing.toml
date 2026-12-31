@@ -1,0 +1,7 @@
+# Static marketing-only deployment. No Worker code, D1 database or paid backend is required.
+name = "bluehouse-clinic-site"
+compatibility_date = "2026-12-30"
+workers_dev = true
+
+[assets]
+directory = "./public"
